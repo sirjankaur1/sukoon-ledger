@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sukoon Ledger" />
+  <title>Sukoon Ledger — Offline Multi-Airbnb Finance App</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Cpath d='M16 30L32 16l16 14v18a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V30z' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 36h12M26 42h8M30 28h4' stroke='%2399F6E4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAC0ElEQVR42u3dsXLaQBSGUaOhhyeFTrS00PGmvAGu7PG4QIAk0P73nCozmXic3S+XZZWQ1abf3b4gRGcJEDQIGgQNgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNAgaBA2Cpra1JZjf9XT5/fH2sLcgM1r5jzffE/J/wnbkiIn5kZ9H0M3ELGpBx8UsakHHxSxqbwqjQvZm0YSOjtm0FnRUzKIWdFzMohZ0XMyiFnRczKJ+jVuON8T19+Ziiq+BCb2ImMeEaVKb0B9/yb8X71xf14TmI9GNidK0FvSiYha1oONiFrWg42IWtaDjYhb1tNxyjIxijhsHd9UmdFRA7qpN6OaOGAnfnwktZudqQdeefKIWdNzLuKgFHXcmFbWg495giXpYiVuOxHtdd9VFJ3TqxrurLjahq9zhuqsuMKErbbJzdXjQFSeWqEODrvzyK+qwM/RSYj4f+6d/TX88+0NtQttEkzow6DHXcql3smN+b61H3VWNuYKKUXethizm+aNuMeyuxZidl52rI4IWs6hjghazqKOC/sRnXoi6Pc09WHlmUoh5+om79DVdfNCvLLyQ665v3F9OEnPt9epsDknr1tkUktbPR4HhyAGCBkGDoBE0CBoEDYIGQVPR2hLc98rnbMxtys/xMKFB0CBoEDSCBkGDoEHQ8DgPVgZ4iGFCg6BB0CBoBA2CBkGDoOGHBysD3vEvVjy8MaFB0AgaBA2CBkGDoBE0tMGDlQEeepjQIGgQNAgaQYOgQdAwSsw99PV0sZuY0AgaBA2CBkEj6AXbHvZ2yX5kTWhR2wdHDkpabfrdraVv2AMUkzkqaHDkQNAgaBA0CBoEjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6ARNAgaBA2CBkEjaBA0CBoEDYJG0NCqbzsgLe6uDrNTAAAAAElFTkSuQmCC" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --mute: #475569;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-soft: #CCFBF1;
+      --teal-bg: #F0FDFA;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-bg: #DBEAFE;
+      --rose: #BE123C;
+      --rose-bg: #FFE4E6;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--mute);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Simple 3-Tab Bar */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--mute);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      color: var(--teal-dark);
+      border-bottom-color: var(--teal);
+    }
+
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg);
+      color: var(--ink-2);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-tab.active .nav-badge {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--teal); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-amber { background: var(--amber); color: #FFFFFF; }
+    .btn-amber:hover { background: #92400E; }
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-blue:hover { background: #1E40AF; }
+    .btn-ghost-danger { background: transparent; color: var(--rose); padding: 4px 8px; font-size: 12px; }
+    .btn-ghost-danger:hover { background: var(--rose-bg); }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .kpi-val.teal { color: var(--teal-dark); }
+    .kpi-val.amber { color: var(--amber); }
+
+    .kpi-sub { font-size: 12px; color: var(--mute); margin-top: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
+    .section-desc { font-size: 12.5px; color: var(--mute); margin: 2px 0 0; }
+
+    /* Settlement Banner & Partner Cards */
+    .settlement-banner {
+      background: var(--teal-bg);
+      border: 1.5px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .settlement-headline { font-size: 15px; font-weight: 700; color: var(--teal-dark); }
+    .settlement-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+
+    .partner-card-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .partner-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .partner-name {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .partner-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      padding: 3px 0;
+    }
+    .partner-line strong { font-family: var(--font-mono); color: var(--ink); }
+
+    .partner-net {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-rose { background: var(--rose-bg); color: var(--rose); }
+    .pill-slate { background: var(--bg); color: var(--ink-2); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--mute);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--ink-2); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+    .mono { font-family: var(--font-mono); white-space: nowrap; }
+    .text-right { text-align: right; }
+
+    /* 3-Tap Easy Mode Styles */
+    .easy-wrap { max-width: 720px; margin: 0 auto; }
+
+    .easy-step-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .easy-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .who-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .who-btn {
+      flex: 1 1 130px;
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .who-btn.selected {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      color: var(--teal-dark);
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .easy-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .easy-tile:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+    .easy-tile.selected { border-color: var(--teal); background: var(--teal-bg); }
+    .easy-tile.tile-offapp.selected { border-color: var(--amber); background: var(--amber-bg); }
+    .easy-tile.tile-inapp.selected { border-color: var(--blue); background: var(--blue-bg); }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .tile-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .tile-sub { font-size: 11.5px; color: var(--mute); margin-top: 2px; }
+
+    .easy-amount-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .easy-amount-input {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .easy-amount-input:focus { outline: none; border-color: var(--teal); }
+
+    .easy-date-input {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 12px;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .easy-date-input:focus { outline: none; border-color: var(--teal); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+
+    .easy-save-btn {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      margin-top: 14px;
+    }
+
+    .easy-confirm {
+      display: none;
+      background: var(--green-bg);
+      border: 1.5px solid var(--green);
+      color: #14532D;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .easy-confirm.show { display: block; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .field input, .field select, .field textarea {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--teal);
+      outline-offset: -1px;
+    }
+
+    /* GST Meter */
+    .meter-track { width: 100%; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+    .meter-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .close-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .step-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
+    .step-list li { margin-bottom: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 200;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state { padding: 24px 16px; text-align: center; color: var(--mute); font-size: 13px; }
+    .hidden-input { display: none; }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .tile-grid, .easy-amount-row { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 12px; }
+      .container { padding: 14px 12px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky App Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20v-9.5z" />
+          <path d="M9 14h6M9 17.5h4" stroke="#99F6E4" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Sukoon Ledger</div>
+        <div class="brand-sub">
+          <span class="offline-dot"></span>
+          <span>Offline Ready · Saved on Device</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <select id="filterProperty" class="select-pill" aria-label="Filter by property"></select>
+      <select id="filterMonth" class="select-pill" aria-label="Filter by month"></select>
+      <button type="button" id="btnOpenSync" class="btn btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Backup &amp; App Icon
+      </button>
+    </div>
+  </header>
+
+  <!-- Simple 3-Tab Navigation -->
+  <nav class="nav-bar" aria-label="Main navigation">
+    <button type="button" class="nav-tab active" data-tab="easy">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      3-Tap Entry <span class="nav-badge">Fast</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="dashboard">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard &amp; Settlement <span class="nav-badge" id="badgeEntries">0</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="properties">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Properties &amp; Splits <span class="nav-badge" id="badgeProps">0</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: 3-TAP ENTRY (DEFAULT SIMPLE SCREEN) -->
+    <section id="view-easy" class="view active">
+      <div class="easy-wrap">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="section-head" style="margin-bottom: 12px;">
+            <div>
+              <h2 class="section-title">3-Tap Entry</h2>
+              <p class="section-desc">Log an Airbnb credit, off-app cash/UPI booking, or expense in 3 taps—date defaults to today and can be changed anytime.</p>
+            </div>
+          </div>
+
+          <div id="easyConfirm" class="easy-confirm"></div>
+
+          <div class="field" style="margin-bottom: 16px;">
+            <label for="easyPropSelect">Property / Listing</label>
+            <select id="easyPropSelect"></select>
+          </div>
+          <div class="easy-step-label"><span class="easy-step-num">1</span> Who received or paid?</div>
+          <div id="easyWhoRow" class="who-row"></div>
+
+          <div class="easy-step-label"><span class="easy-step-num">2</span> Tap what happened</div>
+          <div class="tile-grid" id="easyTileGrid">
+            <button type="button" class="easy-tile tile-inapp" data-easy-kind="inapp" data-easy-cat="Airbnb Payout">
+              <span class="tile-icon" aria-hidden="true">&#127968;</span>
+              <div>
+                <div class="tile-title">Airbnb In-App Payout</div>
+                <div class="tile-sub">Credited from Airbnb</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile tile-offapp" data-easy-kind="offapp" data-easy-cat="Off-App Booking">
+              <span class="tile-icon" aria-hidden="true">&#128181;</span>
+              <div>
+                <div class="tile-title">Off-App Cash / UPI Guest</div>
+                <div class="tile-sub">Direct booking collected</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile selected" data-easy-kind="expense" data-easy-cat="Laundry & Turnover" data-easy-type="OpEx">
+              <span class="tile-icon" aria-hidden="true">&#129530;</span>
+              <div>
+                <div class="tile-title">Laundry / Drycleaning</div>
+                <div class="tile-sub">Washing, quilts, ironing</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile" data-easy-kind="expense" data-easy-cat="Staff & Housekeeping" data-easy-type="OpEx">
+              <span class="tile-icon" aria-hidden="true">&#129529;</span>
+              <div>
+                <div class="tile-title">Staff / Cleaning</div>
+                <div class="tile-sub">Salary, maid, luggage</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile" data-easy-kind="expense" data-easy-cat="Utilities & Subscriptions" data-easy-type="OpEx">
+              <span class="tile-icon" aria-hidden="true">&#128161;</span>
+              <div>
+                <div class="tile-title">Bills / Utilities</div>
+                <div class="tile-sub">Electricity, gas, Wi-Fi, water</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile" data-easy-kind="expense" data-easy-cat="Guest Supplies" data-easy-type="OpEx">
+              <span class="tile-icon" aria-hidden="true">&#129532;</span>
+              <div>
+                <div class="tile-title">Supplies / Groceries</div>
+                <div class="tile-sub">Soap, tissues, goodies</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile" data-easy-kind="expense" data-easy-cat="Repairs & Maintenance" data-easy-type="OpEx">
+              <span class="tile-icon" aria-hidden="true">&#128295;</span>
+              <div>
+                <div class="tile-title">Plumber / Repair</div>
+                <div class="tile-sub">Carpenter, AC, hardware</div>
+              </div>
+            </button>
+            <button type="button" class="easy-tile" data-easy-kind="expense" data-easy-cat="CapEx (Assets)" data-easy-type="CapEx">
+              <span class="tile-icon" aria-hidden="true">&#128719;</span>
+              <div>
+                <div class="tile-title">Quilts / Furniture</div>
+                <div class="tile-sub">Appliances, linen, decor</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="easy-step-label"><span class="easy-step-num">3</span> Amount, Date &amp; Save</div>
+          <div class="easy-amount-row">
+            <div class="field">
+              <label for="easyAmount">Amount (₹)</label>
+              <input type="number" id="easyAmount" class="easy-amount-input" inputmode="numeric" placeholder="₹ 0" min="1" />
+            </div>
+            <div class="field">
+              <label for="easyDate">Date</label>
+              <input type="date" id="easyDate" class="easy-date-input" />
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <button type="button" class="chip-btn" data-add-amt="500">+₹500</button>
+            <button type="button" class="chip-btn" data-add-amt="1000">+₹1,000</button>
+            <button type="button" class="chip-btn" data-add-amt="2000">+₹2,000</button>
+            <button type="button" class="chip-btn" data-add-amt="5000">+₹5,000</button>
+          </div>
+
+          <div id="easyBookingExtras" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+            <div class="form-grid">
+              <div class="field">
+                <label for="easyGuestName">Guest / Customer Name</label>
+                <input type="text" id="easyGuestName" placeholder="e.g. Rohan Mehta" />
+              </div>
+              <div class="field" id="easyModeField">
+                <label>Payment Mode</label>
+                <div class="chip-row" style="margin-top: 2px;">
+                  <button type="button" class="chip-btn active" data-easy-mode="UPI">UPI</button>
+                  <button type="button" class="chip-btn" data-easy-mode="Cash">Cash</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Nights</label>
+                <div class="chip-row" style="margin-top: 2px;">
+                  <button type="button" class="chip-btn" data-easy-nights="1">1N</button>
+                  <button type="button" class="chip-btn active" data-easy-nights="2">2N</button>
+                  <button type="button" class="chip-btn" data-easy-nights="3">3N</button>
+                  <button type="button" class="chip-btn" data-easy-nights="4">4N</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="easyNote">Short Note (Optional)</label>
+            <input type="text" id="easyNote" placeholder="e.g. 2 quilts dryclean or Neha salary" />
+          </div>
+
+          <button type="button" id="btnEasySave" class="btn btn-primary easy-save-btn">SAVE EXPENSE</button>
+        </div>
+
+        <!-- Quick Bulk Import: WhatsApp Paste or Airbnb CSV / Sheet Paste -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Quick Bulk Paste (WhatsApp / Google Sheet / Airbnb CSV)</h2>
+              <p class="section-desc">Paste 1-line WhatsApp messages, rows from your Gmail-synced Google Sheet, or import an Airbnb CSV.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <input type="file" id="airbnbCsvInput" accept=".csv,text/csv" class="hidden-input" />
+              <button type="button" id="btnTriggerCsv" class="btn btn-secondary">Import Airbnb CSV</button>
+              <button type="button" id="btnSampleWa" class="btn btn-secondary">Load Example</button>
+            </div>
+          </div>
+          <div class="field">
+            <textarea id="waPasteBox" rows="3" placeholder="1500 drycleaning Sehaj&#10;Offapp Rohan 8000 UPI Silky 2n&#10;Or paste tab-separated rows from your Gmail-synced Google Sheet"></textarea>
+          </div>
+          <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+            <button type="button" id="btnParseWa" class="btn btn-primary">Parse &amp; Add All Lines</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DASHBOARD & SETTLEMENT -->
+    <section id="view-dashboard" class="view">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label"><span>Total Revenue</span><span class="pill pill-teal" id="kpiNights">0 nights</span></div>
+          <div class="kpi-val teal" id="kpiTotalRev">₹0</div>
+          <div class="kpi-sub" id="kpiRevMix">In-App ₹0 · Off-App ₹0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label"><span>Total Expenses</span><span class="pill pill-amber" id="kpiExpCount">0 items</span></div>
+          <div class="kpi-val amber" id="kpiTotalExp">₹0</div>
+          <div class="kpi-sub" id="kpiExpSplit">OpEx ₹0 · CapEx ₹0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label"><span>Net Operating Profit</span><span class="pill pill-green" id="kpiMargin">0%</span></div>
+          <div class="kpi-val" id="kpiNetProfit">₹0</div>
+          <div class="kpi-sub" id="kpiAdr">Avg ₹0 / night</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label"><span>Airbnb TDS (0.1%)</span><span class="pill pill-slate">Sec. 194-O</span></div>
+          <div class="kpi-val" id="kpiTds">₹0</div>
+          <div class="kpi-sub">Reconcile with quarterly Form 16A</div>
+        </div>
+      </div>
+
+      <!-- Partner Settlement Engine -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Partner Settlement Engine ("Who Owes Whom")</h2>
+            <p class="section-desc">Combines Airbnb in-app payouts, off-app cash/UPI collected by each partner, and out-of-pocket expenses.</p>
+          </div>
+          <button type="button" id="btnCopySettlement" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy WhatsApp Summary
+          </button>
+        </div>
+
+        <div class="settlement-banner" id="settlementBanner"></div>
+        <div class="partner-card-row" id="partnerCards"></div>
+      </div>
+
+      <!-- Visual Breakdown + GST Meter -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Revenue Channel &amp; Profit Breakdown</h2>
+              <p class="section-desc">Live visual for the selected property and month.</p>
+            </div>
+          </div>
+          <div id="dashboardChartWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">India GST ₹20L Turnover Watch</h2>
+              <p class="section-desc">Tracks combined gross bookings across all units.</p>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <strong style="font-size: 13px;">Annual Registration Threshold</strong>
+            <span class="mono" style="font-size: 13px; font-weight: 700;" id="gstPctText">0%</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" id="gstMeterFill" style="width: 0%;"></div></div>
+          <div style="font-size: 12.5px; color: var(--mute); margin-bottom: 16px;" id="gstSubText">₹0 of ₹20,00,000 threshold</div>
+          <button type="button" id="btnJumpEasy" class="btn btn-primary" style="width: 100%;">+ Log New Entry in 3 Taps</button>
+        </div>
+      </div>
+
+      <!-- Unified Activity Ledger -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Activity Ledger</h2>
+            <p class="section-desc">All in-app credits, off-app bookings, and expenses for the selected property &amp; month.</p>
+          </div>
+          <div class="filter-pills" id="ledgerFilterPills">
+            <button type="button" class="filter-pill active" data-ltype="ALL">All</button>
+            <button type="button" class="filter-pill" data-ltype="inapp">Airbnb In-App</button>
+            <button type="button" class="filter-pill" data-ltype="offapp">Off-App</button>
+            <button type="button" class="filter-pill" data-ltype="expense">Expenses</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Unit</th>
+                <th>Details</th>
+                <th>Partner</th>
+                <th class="text-right">Amount</th>
+                <th>Partner Split</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyLedger"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROPERTIES & SPLITS -->
+    <section id="view-properties" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Your Airbnb Properties</h2>
+              <p class="section-desc">Each unit tracks its own partner split ratio, payout bank, and Airbnb listing link.</p>
+            </div>
+          </div>
+          <div id="propertyListWrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Add New Airbnb Unit</h2>
+              <p class="section-desc">Add additional properties with custom partner splits and Airbnb listing links.</p>
+            </div>
+          </div>
+          <form id="formProperty">
+            <div class="form-grid" style="grid-template-columns: 1fr;">
+              <div class="field">
+                <label for="propName">Property / Unit Name</label>
+                <input type="text" id="propName" placeholder="e.g. Sukoon 3.0 — Terrace Studio" required />
+              </div>
+              <div class="field">
+                <label for="propLoc">Location</label>
+                <input type="text" id="propLoc" placeholder="e.g. Malviya Nagar, New Delhi" required />
+              </div>
+              <div class="field">
+                <label for="propUrl">Airbnb Listing URL (Optional)</label>
+                <input type="url" id="propUrl" placeholder="https://www.airbnb.co.in/rooms/..." />
+              </div>
+              <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                <div class="field">
+                  <label for="propP1Name">Partner 1 Name</label>
+                  <input type="text" id="propP1Name" value="Silky" required />
+                </div>
+                <div class="field">
+                  <label for="propP1Pct">Split %</label>
+                  <input type="number" id="propP1Pct" min="1" max="100" value="50" required />
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                <div class="field">
+                  <label for="propP2Name">Partner 2 Name</label>
+                  <input type="text" id="propP2Name" value="Sehaj" required />
+                </div>
+                <div class="field">
+                  <label for="propP2Pct">Split %</label>
+                  <input type="number" id="propP2Pct" min="0" max="99" value="25" required />
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                <div class="field">
+                  <label for="propP3Name">Partner 3 Name (Optional)</label>
+                  <input type="text" id="propP3Name" value="Sirjan" />
+                </div>
+                <div class="field">
+                  <label for="propP3Pct">Split %</label>
+                  <input type="number" id="propP3Pct" min="0" max="99" value="25" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="propDefaultBank">Default Airbnb Payout Bank</label>
+                <select id="propDefaultBank">
+                  <option value="p1">Partner 1</option>
+                  <option value="p2">Partner 2</option>
+                  <option value="p3">Partner 3</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn btn-primary">+ Add Property</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Offline App Icon & Team Backup -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="syncModalTitle">Offline App Icon &amp; Team Backup</h3>
+        <button type="button" class="close-btn" id="btnCloseSync" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <strong style="font-size: 13.5px; color: var(--ink);">1. Save as an Offline App Icon</strong>
+        <ol class="step-list">
+          <li><strong>On Desktop:</strong> Save this HTML file to your Desktop or Google Drive and double-click anytime—works with zero internet.</li>
+          <li><strong>On iPhone / Android:</strong> Host this file free on GitHub Pages or Netlify Drop, open once in Safari (iOS) or Chrome (Android), and tap <strong>Share &rarr; Add to Home Screen</strong>.</li>
+        </ol>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 16px;">
+        <strong style="font-size: 13.5px; color: var(--ink);">2. Share Backup with Partners &amp; Team</strong>
+        <p style="font-size: 12.5px; color: var(--mute); margin: 4px 0 10px;">
+          Export a JSON backup to send in your team WhatsApp group, or import a partner's file to sync devices offline.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" id="btnExportJson" class="btn btn-primary">Export Backup (.json)</button>
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden-input" />
+          <button type="button" id="btnTriggerJson" class="btn btn-secondary">Import Backup (.json)</button>
+          <button type="button" id="btnExportCsv" class="btn btn-secondary">Export All to CSV</button>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <span style="font-size: 12px; color: var(--mute);">Clear all entries and reset to a clean December 2026 slate?</span>
+        <button type="button" id="btnResetData" class="btn btn-ghost-danger">Clear All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'sukoon_airbnb_ledger_v7';
+
+      function getDefaultState() {
+        return {
+          properties: [
+            {
+              id: 'shivalik-a259',
+              name: 'Shivalik A-259, 3 BHK',
+              location: 'Shivalik, New Delhi',
+              url: '',
+              partners: [
+                { name: 'Silky', pct: 50 },
+                { name: 'Sehaj', pct: 25 },
+                { name: 'Sirjan', pct: 25 }
+              ],
+              defaultBank: 'Silky'
+            }
+          ],
+          teamUsers: [],
+          inAppBookings: [],
+          offAppBookings: [],
+          expenses: [
+            {
+              id: 'ex-20261220-1',
+              propId: 'shivalik-a259',
+              date: '2026-12-20',
+              category: 'Rent & Advance',
+              type: 'CapEx',
+              desc: 'Rent advance',
+              amount: 100000,
+              paidBy: 'Silky'
+            },
+            {
+              id: 'ex-20261220-2',
+              propId: 'shivalik-a259',
+              date: '2026-12-20',
+              category: 'Repairs & Maintenance',
+              type: 'OpEx',
+              desc: 'Repair work (paint)',
+              amount: 155,
+              paidBy: 'Sehaj'
+            },
+            {
+              id: 'ex-20261220-3',
+              propId: 'shivalik-a259',
+              date: '2026-12-20',
+              category: 'Staff & Housekeeping',
+              type: 'OpEx',
+              desc: 'Deep cleaning',
+              amount: 5000,
+              paidBy: 'Sirjan'
+            },
+            {
+              id: 'ex-20261220-4',
+              propId: 'shivalik-a259',
+              date: '2026-12-20',
+              category: 'CapEx (Assets)',
+              type: 'CapEx',
+              desc: 'Banjara Market purchase — 1. Side table + center table: 6,000 | 2. Carpet: 3,500 | 3. 6 Cups: 500 | 4. Artefacts: 250 | 5. Artefacts: 2,500 | 6. Chairs: 6,000 | 7. Artefacts (elephant & birds): 2,500 | 8. Reindeer: 1,000 | 9. Chicks: 4,000 (Total: 26,250)',
+              amount: 26250,
+              paidBy: 'Operating Account'
+            },
+            {
+              id: 'ex-20261220-5',
+              propId: 'shivalik-a259',
+              date: '2026-12-20',
+              category: 'Admin & Docs',
+              type: 'OpEx',
+              desc: 'Stamp',
+              amount: 180,
+              paidBy: 'Sehaj'
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.properties) && parsed.properties.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return getDefaultState();
+      }
+
+      var state = loadState();
+      var ui = {
+        activeTab: 'easy',
+        propFilter: 'shivalik-a259',
+        monthFilter: '2026-12',
+        ledgerType: 'ALL'
+      };
+
+      var easyState = {
+        who: 'Silky',
+        kind: 'expense',
+        cat: 'Laundry & Turnover',
+        type: 'OpEx',
+        mode: 'UPI',
+        nights: 2
+      };
+
+      try {
+        var savedWho = localStorage.getItem('sukoon_easy_who');
+        if (savedWho) easyState.who = savedWho;
+      } catch (e) {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function fmtINR(num) {
+        var n = Math.round(Number(num) || 0);
+        return (n < 0 ? '-' : '') + '₹' + Math.abs(n).toLocaleString('en-IN');
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+      }
+
+      function getPropertyById(id) {
+        for (var i = 0; i < state.properties.length; i++) {
+          if (state.properties[i].id === id) return state.properties[i];
+        }
+        return state.properties[0];
+      }
+
+      function getActivePropForEasy() {
+        var sel = document.getElementById('easyPropSelect');
+        if (sel && sel.value) return getPropertyById(sel.value);
+        return ui.propFilter !== 'ALL' ? getPropertyById(ui.propFilter) : state.properties[0];
+      }
+
+      function getAllMonths() {
+        var set = { '2026-12': true };
+        state.inAppBookings.forEach(function (b) { if (b.date) set[b.date.slice(0, 7)] = true; });
+        state.offAppBookings.forEach(function (b) { if (b.date) set[b.date.slice(0, 7)] = true; });
+        state.expenses.forEach(function (e) { if (e.date) set[e.date.slice(0, 7)] = true; });
+        return Object.keys(set).sort().reverse();
+      }
+
+      function fmtMonthLabel(ym) {
+        if (ym === 'ALL') return 'All Months';
+        var parts = ym.split('-');
+        var names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return (names[parseInt(parts[1], 10) - 1] || parts[1]) + ' ' + parts[0];
+      }
+
+      function matchesFilters(item) {
+        if (ui.propFilter !== 'ALL' && item.propId !== ui.propFilter) return false;
+        if (ui.monthFilter !== 'ALL' && (!item.date || item.date.slice(0, 7) !== ui.monthFilter)) return false;
+        return true;
+      }
+
+      function populateSelectors() {
+        var fp = document.getElementById('filterProperty');
+        var propOpts = '<option value="ALL">All Properties (' + state.properties.length + ')</option>';
+        state.properties.forEach(function (p) {
+          propOpts += '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+        });
+        fp.innerHTML = propOpts;
+        fp.value = ui.propFilter;
+
+        var fm = document.getElementById('filterMonth');
+        var months = getAllMonths();
+        var mOpts = '<option value="ALL">All Months</option>';
+        months.forEach(function (m) {
+          mOpts += '<option value="' + esc(m) + '">' + esc(fmtMonthLabel(m)) + '</option>';
+        });
+        fm.innerHTML = mOpts;
+        if (ui.monthFilter !== 'ALL' && months.indexOf(ui.monthFilter) === -1) {
+          ui.monthFilter = months[0] || 'ALL';
+        }
+        fm.value = ui.monthFilter;
+
+        var ep = document.getElementById('easyPropSelect');
+        if (ep) {
+          var prevEp = ep.value;
+          ep.innerHTML = state.properties.map(function (p) {
+            return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+          }).join('');
+          if (ui.propFilter !== 'ALL') ep.value = ui.propFilter;
+          else if (prevEp && state.properties.some(function (p) { return p.id === prevEp; })) ep.value = prevEp;
+        }
+      }
+
+      function getAllUsersForProp(prop) {
+        var names = prop.partners.map(function (pt) { return pt.name; });
+        var extra = Array.isArray(state.teamUsers) ? state.teamUsers : [];
+        extra.forEach(function (u) {
+          if (u && names.indexOf(u) === -1) names.push(u);
+        });
+        return names;
+      }
+
+      function renderEasyWhoButtons() {
+        var prop = getActivePropForEasy();
+        var names = getAllUsersForProp(prop);
+        if (names.indexOf(easyState.who) === -1) easyState.who = names[0] || 'Silky';
+        document.getElementById('easyWhoRow').innerHTML = names.map(function (n) {
+          return '<button type="button" class="' + (n === easyState.who ? 'who-btn selected' : 'who-btn') + '" data-easy-who="' + esc(n) + '">' + esc(n) + '</button>';
+        }).join('');
+      }
+
+      function computeSettlement(inApps, offApps, exps) {
+        var map = {};
+        function ensure(name) {
+          if (!map[name]) map[name] = { name: name, earnedShare: 0, inAppHeld: 0, offAppHeld: 0, expPaid: 0 };
+          return map[name];
+        }
+        state.properties.forEach(function (p) {
+          if (ui.propFilter === 'ALL' || ui.propFilter === p.id) {
+            p.partners.forEach(function (pt) { ensure(pt.name); });
+          }
+        });
+        inApps.forEach(function (b) {
+          var prop = getPropertyById(b.propId);
+          prop.partners.forEach(function (pt) { ensure(pt.name).earnedShare += b.net * (pt.pct / 100); });
+          ensure(b.creditedTo).inAppHeld += b.net;
+        });
+        offApps.forEach(function (b) {
+          if (b.status === 'Pending') return;
+          var prop = getPropertyById(b.propId);
+          prop.partners.forEach(function (pt) { ensure(pt.name).earnedShare += b.amount * (pt.pct / 100); });
+          ensure(b.collectedBy).offAppHeld += b.amount;
+        });
+        exps.forEach(function (e) {
+          var prop = getPropertyById(e.propId);
+          prop.partners.forEach(function (pt) { ensure(pt.name).earnedShare -= e.amount * (pt.pct / 100); });
+          if (e.paidBy && e.paidBy !== 'Operating Account') ensure(e.paidBy).expPaid += e.amount;
+        });
+
+        var partners = Object.keys(map).map(function (k) {
+          var p = map[k];
+          p.cashHeld = p.inAppHeld + p.offAppHeld - p.expPaid;
+          p.netPosition = p.cashHeld - p.earnedShare;
+          return p;
+        });
+
+        var debtors = partners.filter(function (p) { return p.netPosition > 1; }).map(function (p) { return { name: p.name, amt: p.netPosition }; });
+        var creditors = partners.filter(function (p) { return p.netPosition < -1; }).map(function (p) { return { name: p.name, amt: -p.netPosition }; });
+        var transfers = [];
+        var i = 0, j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          var xfer = Math.min(debtors[i].amt, creditors[j].amt);
+          if (xfer >= 1) transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: Math.round(xfer) });
+          debtors[i].amt -= xfer;
+          creditors[j].amt -= xfer;
+          if (debtors[i].amt < 1) i++;
+          if (creditors[j].amt < 1) j++;
+        }
+        return { partners: partners, transfers: transfers };
+      }
+
+      function renderDashboard(inApps, offApps, exps) {
+        var inRev = inApps.reduce(function (s, b) { return s + b.net; }, 0);
+        var offRev = offApps.reduce(function (s, b) { return s + (b.status === 'Pending' ? 0 : b.amount); }, 0);
+        var totalRev = inRev + offRev;
+        var totalNights = inApps.reduce(function (s, b) { return s + (b.nights || 0); }, 0) + offApps.reduce(function (s, b) { return s + (b.nights || 0); }, 0);
+        var totalExp = exps.reduce(function (s, e) { return s + e.amount; }, 0);
+        var opEx = exps.filter(function (e) { return e.type !== 'CapEx'; }).reduce(function (s, e) { return s + e.amount; }, 0);
+        var netProfit = totalRev - totalExp;
+        var margin = totalRev > 0 ? Math.round((netProfit / totalRev) * 1000) / 10 : 0;
+        var adr = totalNights > 0 ? Math.round(totalRev / totalNights) : 0;
+        var totalTds = inApps.reduce(function (s, b) { return s + (b.tds || 0); }, 0);
+
+        document.getElementById('kpiTotalRev').textContent = fmtINR(totalRev);
+        document.getElementById('kpiNights').textContent = totalNights + ' nights';
+        document.getElementById('kpiRevMix').textContent = 'In-App ' + fmtINR(inRev) + ' · Off-App ' + fmtINR(offRev);
+        document.getElementById('kpiTotalExp').textContent = fmtINR(totalExp);
+        document.getElementById('kpiExpCount').textContent = exps.length + ' items';
+        document.getElementById('kpiExpSplit').textContent = 'OpEx ' + fmtINR(opEx) + ' · CapEx ' + fmtINR(totalExp - opEx);
+        document.getElementById('kpiNetProfit').textContent = fmtINR(netProfit);
+        document.getElementById('kpiMargin').textContent = margin + '% margin';
+        document.getElementById('kpiAdr').textContent = 'Avg ' + fmtINR(adr) + ' / night';
+        document.getElementById('kpiTds').textContent = fmtINR(totalTds);
+
+        var sett = computeSettlement(inApps, offApps, exps);
+        var bannerEl = document.getElementById('settlementBanner');
+        if (sett.transfers.length === 0) {
+          bannerEl.innerHTML = '<div><div class="settlement-headline">All partners are settled for this period</div><div class="settlement-sub">No transfer required between partners.</div></div><span class="pill pill-green">Balanced</span>';
+        } else {
+          var lines = sett.transfers.map(function (t) { return esc(t.from) + ' transfers ' + fmtINR(t.amount) + ' to ' + esc(t.to); }).join(' · ');
+          bannerEl.innerHTML = '<div><div class="settlement-headline">' + lines + '</div><div class="settlement-sub">Exact net settlement after Airbnb credits, off-app cash/UPI, and expenses.</div></div><span class="pill pill-teal">Action Required</span>';
+        }
+
+        document.getElementById('partnerCards').innerHTML = sett.partners.map(function (p) {
+          var badge = p.netPosition > 1
+            ? '<span class="pill pill-amber">Pays ' + fmtINR(p.netPosition) + '</span>'
+            : (p.netPosition < -1 ? '<span class="pill pill-green">Receives ' + fmtINR(-p.netPosition) + '</span>' : '<span class="pill pill-slate">Settled</span>');
+          return '<div class="partner-box">'
+            + '<div class="partner-name"><span>' + esc(p.name) + '</span>' + badge + '</div>'
+            + '<div class="partner-line"><span>Airbnb In-App Credited</span><strong>' + fmtINR(p.inAppHeld) + '</strong></div>'
+            + '<div class="partner-line"><span>Off-App Cash Collected</span><strong>' + fmtINR(p.offAppHeld) + '</strong></div>'
+            + '<div class="partner-line"><span>Expenses Paid Out-of-Pocket</span><strong>-' + fmtINR(p.expPaid) + '</strong></div>'
+            + '<div class="partner-line"><span>Net Cash Currently Held</span><strong>' + fmtINR(p.cashHeld) + '</strong></div>'
+            + '<div class="partner-net"><span>Earned Net Share</span><span class="mono" style="color:var(--teal-dark);">' + fmtINR(p.earnedShare) + '</span></div>'
+            + '</div>';
+        }).join('');
+
+        var maxVal = Math.max(totalRev, totalExp, Math.abs(netProfit), 1);
+        function barW(v) { return Math.max(4, Math.round((Math.max(0, v) / maxVal) * 280)); }
+        document.getElementById('dashboardChartWrap').innerHTML = '<svg viewBox="0 0 520 190" width="100%" role="img" aria-label="Revenue and profit horizontal bar chart">'
+          + '<text x="0" y="24" font-size="12" font-weight="600" fill="#334155">In-App (Airbnb)</text>'
+          + '<rect x="130" y="10" width="' + barW(inRev) + '" height="20" rx="4" fill="#0F766E" />'
+          + '<text x="' + (138 + barW(inRev)) + '" y="24" font-family="monospace" font-size="12" fill="#0F172A">' + fmtINR(inRev) + '</text>'
+          + '<text x="0" y="64" font-size="12" font-weight="600" fill="#334155">Off-App (Direct)</text>'
+          + '<rect x="130" y="50" width="' + barW(offRev) + '" height="20" rx="4" fill="#1D4ED8" />'
+          + '<text x="' + (138 + barW(offRev)) + '" y="64" font-family="monospace" font-size="12" fill="#0F172A">' + fmtINR(offRev) + '</text>'
+          + '<text x="0" y="104" font-size="12" font-weight="600" fill="#334155">Total Expenses</text>'
+          + '<rect x="130" y="90" width="' + barW(totalExp) + '" height="20" rx="4" fill="#B45309" />'
+          + '<text x="' + (138 + barW(totalExp)) + '" y="104" font-family="monospace" font-size="12" fill="#92400E">' + fmtINR(totalExp) + '</text>'
+          + '<line x1="0" y1="128" x2="520" y2="128" stroke="#E2E8F0" stroke-width="1" />'
+          + '<text x="0" y="160" font-size="12.5" font-weight="700" fill="#0F172A">Net Profit</text>'
+          + '<rect x="130" y="146" width="' + barW(netProfit) + '" height="22" rx="4" fill="#15803D" />'
+          + '<text x="' + (138 + barW(netProfit)) + '" y="161" font-family="monospace" font-size="12.5" font-weight="700" fill="#15803D">' + fmtINR(netProfit) + '</text>'
+          + '</svg>';
+
+        var allGross = state.inAppBookings.reduce(function (s, b) { return s + (b.gross || b.net); }, 0)
+          + state.offAppBookings.reduce(function (s, b) { return s + (b.status === 'Pending' ? 0 : b.amount); }, 0);
+        var gstPct = Math.min(100, Math.round((allGross / 2000000) * 1000) / 10);
+        document.getElementById('gstPctText').textContent = gstPct + '%';
+        var fillEl = document.getElementById('gstMeterFill');
+        fillEl.style.width = gstPct + '%';
+        fillEl.style.background = gstPct >= 85 ? '#BE123C' : (gstPct >= 60 ? '#B45309' : '#0F766E');
+        document.getElementById('gstSubText').textContent = fmtINR(allGross) + ' recorded of ₹20,00,000 annual GST threshold';
+      }
+
+      function renderLedgerAndProps(inApps, offApps, exps) {
+        var totalEntries = inApps.length + offApps.length + exps.length;
+        document.getElementById('badgeEntries').textContent = totalEntries;
+        document.getElementById('badgeProps').textContent = state.properties.length;
+
+        var rows = [];
+        if (ui.ledgerType === 'ALL' || ui.ledgerType === 'inapp') {
+          inApps.forEach(function (b) {
+            var prop = getPropertyById(b.propId);
+            var split = prop.partners.map(function (pt) { return esc(pt.name) + ': ' + fmtINR(b.net * pt.pct / 100); }).join(' · ');
+            rows.push({
+              date: b.date,
+              badge: '<span class="pill pill-teal">Airbnb</span>',
+              unit: prop.name,
+              details: '<strong>' + esc(b.guest) + '</strong> (' + b.nights + 'N' + (b.code ? ' · ' + esc(b.code) : '') + ')',
+              partner: b.creditedTo,
+              amtHtml: '<span class="mono" style="font-weight:700;color:var(--teal-dark);">+' + fmtINR(b.net) + '</span>',
+              split: split,
+              delAttr: 'data-del-inapp="' + esc(b.id) + '"'
+            });
+          });
+        }
+        if (ui.ledgerType === 'ALL' || ui.ledgerType === 'offapp') {
+          offApps.forEach(function (b) {
+            var prop = getPropertyById(b.propId);
+            var split = prop.partners.map(function (pt) { return esc(pt.name) + ': ' + fmtINR(b.amount * pt.pct / 100); }).join(' · ');
+            rows.push({
+              date: b.date,
+              badge: '<span class="pill pill-blue">Off-App</span>',
+              unit: prop.name,
+              details: '<strong>' + esc(b.customer) + '</strong> (' + b.nights + 'N · ' + esc(b.mode) + ')',
+              partner: b.collectedBy,
+              amtHtml: '<span class="mono" style="font-weight:700;color:var(--blue);">+' + fmtINR(b.amount) + '</span>',
+              split: split,
+              delAttr: 'data-del-offapp="' + esc(b.id) + '"'
+            });
+          });
+        }
+        if (ui.ledgerType === 'ALL' || ui.ledgerType === 'expense') {
+          exps.forEach(function (e) {
+            var prop = getPropertyById(e.propId);
+            var split = prop.partners.map(function (pt) { return esc(pt.name) + ': -' + fmtINR(e.amount * pt.pct / 100); }).join(' · ');
+            rows.push({
+              date: e.date,
+              badge: '<span class="pill pill-amber">Expense</span>',
+              unit: prop.name,
+              details: '<strong>' + esc(e.desc) + '</strong> <span style="color:var(--mute);">(' + esc(e.category) + ')</span>',
+              partner: e.paidBy,
+              amtHtml: '<span class="mono" style="font-weight:700;color:var(--amber);">-' + fmtINR(e.amount) + '</span>',
+              split: split,
+              delAttr: 'data-del-exp="' + esc(e.id) + '"'
+            });
+          });
+        }
+
+        rows.sort(function (a, b) { return b.date.localeCompare(a.date); });
+        var tb = document.getElementById('tbodyLedger');
+        if (rows.length === 0) {
+          tb.innerHTML = '<tr><td colspan="8" class="empty-state">No entries for this filter. Use 3-Tap Entry to add one.</td></tr>';
+        } else {
+          tb.innerHTML = rows.map(function (r) {
+            return '<tr>'
+              + '<td class="mono">' + esc(r.date) + '</td>'
+              + '<td>' + r.badge + '</td>'
+              + '<td>' + esc(r.unit) + '</td>'
+              + '<td>' + r.details + '</td>'
+              + '<td><strong>' + esc(r.partner) + '</strong></td>'
+              + '<td class="text-right">' + r.amtHtml + '</td>'
+              + '<td class="mono" style="font-size:12px;">' + r.split + '</td>'
+              + '<td class="text-right"><button type="button" class="btn btn-ghost-danger" ' + r.delAttr + '>Delete</button></td>'
+              + '</tr>';
+          }).join('');
+        }
+
+        document.getElementById('propertyListWrap').innerHTML = state.properties.map(function (p) {
+          var splitText = p.partners.map(function (pt) { return esc(pt.name) + ' ' + pt.pct + '%'; }).join(' / ');
+          var linkHtml = p.url
+            ? '<div style="margin-top:4px;"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--teal-dark);">Open Airbnb Listing &rarr;</a></div>'
+            : '';
+          return '<div class="partner-box" style="margin-bottom:10px;">'
+            + '<div class="partner-name"><span>' + esc(p.name) + '</span><span class="pill pill-teal">' + splitText + '</span></div>'
+            + '<div style="font-size:12.5px;color:var(--mute);margin-bottom:4px;">' + esc(p.location) + '</div>'
+            + '<div style="font-size:12px;color:var(--ink-2);">Default Airbnb Payout Bank: <strong>' + esc(p.defaultBank) + '</strong></div>'
+            + linkHtml
+            + '</div>';
+        }).join('');
+      }
+
+      function renderAll() {
+        populateSelectors();
+        renderEasyWhoButtons();
+        var inApps = state.inAppBookings.filter(matchesFilters);
+        var offApps = state.offAppBookings.filter(matchesFilters);
+        var exps = state.expenses.filter(matchesFilters);
+        renderDashboard(inApps, offApps, exps);
+        renderLedgerAndProps(inApps, offApps, exps);
+      }
+
+      function switchTab(tabName) {
+        ui.activeTab = tabName;
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        document.querySelectorAll('.view').forEach(function (v) {
+          v.classList.toggle('active', v.id === 'view-' + tabName);
+        });
+      }
+
+      function parseCsv(text) {
+        var rows = [], cur = [], val = '', inQ = false;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          if (inQ) {
+            if (ch === '"' && text[i + 1] === '"') { val += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else val += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ',') { cur.push(val.trim()); val = ''; }
+            else if (ch === '\n' || ch === '\r') {
+              if (ch === '\r' && text[i + 1] === '\n') i++;
+              cur.push(val.trim());
+              if (cur.some(function (c) { return c !== ''; })) rows.push(cur);
+              cur = []; val = '';
+            } else val += ch;
+          }
+        }
+        if (val !== '' || cur.length > 0) { cur.push(val.trim()); rows.push(cur); }
+        return rows;
+      }
+
+      function importAirbnbCsvText(csvText) {
+        var rows = parseCsv(csvText);
+        if (rows.length < 2) { showToast('CSV appears empty or invalid.'); return; }
+        var headers = rows[0].map(function (h) { return h.toLowerCase(); });
+        function idxOf(keys) {
+          for (var i = 0; i < headers.length; i++) {
+            for (var k = 0; k < keys.length; k++) if (headers[i].indexOf(keys[k]) !== -1) return i;
+          }
+          return -1;
+        }
+        var iDate = idxOf(['start date', 'check-in', 'date']);
+        var iNights = idxOf(['nights']);
+        var iGuest = idxOf(['guest']);
+        var iCode = idxOf(['confirmation']);
+        var iAmt = idxOf(['paid out', 'amount', 'gross']);
+        var iFee = idxOf(['service fee', 'host fee']);
+        var iListing = idxOf(['listing', 'property']);
+        var targetProp = getActivePropForEasy();
+        var added = 0, latestMonth = null;
+
+        for (var r = 1; r < rows.length; r++) {
+          var cols = rows[r];
+          var rawAmt = iAmt >= 0 ? parseFloat(String(cols[iAmt] || '0').replace(/[^0-9.-]/g, '')) : 0;
+          if (!rawAmt || rawAmt <= 0) continue;
+          var rawDate = iDate >= 0 ? cols[iDate] : '';
+          var isoDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : new Date().toISOString().slice(0, 10);
+          var fee = iFee >= 0 ? Math.abs(parseFloat(String(cols[iFee] || '0').replace(/[^0-9.-]/g, '')) || 0) : 0;
+          var tds = Math.round(rawAmt * 0.001 * 100) / 100;
+          var net = Math.max(0, Math.round((rawAmt - fee - tds) * 100) / 100);
+          var prop = targetProp;
+          if (iListing >= 0 && cols[iListing]) {
+            var ln = cols[iListing].toLowerCase();
+            state.properties.forEach(function (p) {
+              if (ln.indexOf(p.name.toLowerCase().split('—')[0].trim()) !== -1) prop = p;
+            });
+          }
+          state.inAppBookings.push({
+            id: 'ia-' + Date.now() + '-' + r, propId: prop.id, date: isoDate,
+            nights: iNights >= 0 ? (parseInt(cols[iNights], 10) || 1) : 1,
+            guest: iGuest >= 0 && cols[iGuest] ? cols[iGuest] : 'Airbnb Guest',
+            code: iCode >= 0 && cols[iCode] ? cols[iCode] : 'CSV-' + r,
+            gross: rawAmt, fee: fee, tds: tds, net: net, creditedTo: prop.defaultBank
+          });
+          latestMonth = isoDate.slice(0, 7);
+          added++;
+        }
+        if (added > 0) {
+          saveState();
+          if (latestMonth) ui.monthFilter = latestMonth;
+          renderAll();
+          showToast('Imported ' + added + ' Airbnb bookings!');
+        } else {
+          showToast('No positive payout rows found in CSV.');
+        }
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.nav-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+      });
+
+      document.getElementById('btnJumpEasy').addEventListener('click', function () { switchTab('easy'); });
+
+      document.getElementById('filterProperty').addEventListener('change', function (e) {
+        ui.propFilter = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('easyPropSelect').addEventListener('change', function () {
+        renderEasyWhoButtons();
+      });
+
+      document.getElementById('filterMonth').addEventListener('change', function (e) {
+        ui.monthFilter = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('easyWhoRow').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-easy-who]');
+        if (!btn) return;
+        easyState.who = btn.getAttribute('data-easy-who');
+        try { localStorage.setItem('sukoon_easy_who', easyState.who); } catch (err) {}
+        renderEasyWhoButtons();
+      });
+
+      document.getElementById('easyTileGrid').addEventListener('click', function (e) {
+        var tile = e.target.closest('.easy-tile');
+        if (!tile) return;
+        document.querySelectorAll('#easyTileGrid .easy-tile').forEach(function (t) { t.classList.remove('selected'); });
+        tile.classList.add('selected');
+        easyState.kind = tile.getAttribute('data-easy-kind');
+        easyState.cat = tile.getAttribute('data-easy-cat');
+        easyState.type = tile.getAttribute('data-easy-type') || 'OpEx';
+
+        var isBooking = easyState.kind === 'offapp' || easyState.kind === 'inapp';
+        document.getElementById('easyBookingExtras').style.display = isBooking ? 'block' : 'none';
+        document.getElementById('easyModeField').style.display = easyState.kind === 'offapp' ? 'flex' : 'none';
+
+        var saveBtn = document.getElementById('btnEasySave');
+        if (easyState.kind === 'inapp') {
+          saveBtn.textContent = 'SAVE AIRBNB PAYOUT';
+          saveBtn.className = 'btn btn-blue easy-save-btn';
+        } else if (easyState.kind === 'offapp') {
+          saveBtn.textContent = 'SAVE OFF-APP BOOKING';
+          saveBtn.className = 'btn btn-amber easy-save-btn';
+        } else {
+          saveBtn.textContent = 'SAVE EXPENSE';
+          saveBtn.className = 'btn btn-primary easy-save-btn';
+        }
+      });
+
+      document.querySelectorAll('[data-add-amt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var inp = document.getElementById('easyAmount');
+          inp.value = (Number(inp.value) || 0) + Number(btn.getAttribute('data-add-amt'));
+          inp.focus();
+        });
+      });
+
+      document.querySelectorAll('[data-easy-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          easyState.mode = btn.getAttribute('data-easy-mode');
+          document.querySelectorAll('[data-easy-mode]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        });
+      });
+
+      document.querySelectorAll('[data-easy-nights]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          easyState.nights = parseInt(btn.getAttribute('data-easy-nights'), 10) || 2;
+          document.querySelectorAll('[data-easy-nights]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        });
+      });
+
+      document.getElementById('btnEasySave').addEventListener('click', function () {
+        var amt = Number(document.getElementById('easyAmount').value) || 0;
+        if (amt <= 0) {
+          showToast('Please enter an amount greater than ₹0.');
+          document.getElementById('easyAmount').focus();
+          return;
+        }
+        var prop = getActivePropForEasy();
+        var chosenDate = document.getElementById('easyDate').value || new Date().toISOString().slice(0, 10);
+        var note = document.getElementById('easyNote').value.trim();
+        var guest = document.getElementById('easyGuestName').value.trim();
+
+        if (easyState.kind === 'inapp') {
+          var tds = Math.round(amt * 0.001 * 100) / 100;
+          state.inAppBookings.push({
+            id: 'ia-' + Date.now(), propId: prop.id, date: chosenDate, nights: easyState.nights,
+            guest: guest || 'Airbnb Guest', code: note || '', gross: amt, fee: 0, tds: tds,
+            net: Math.max(0, Math.round((amt - tds) * 100) / 100), creditedTo: easyState.who
+          });
+        } else if (easyState.kind === 'offapp') {
+          state.offAppBookings.push({
+            id: 'oa-' + Date.now(), propId: prop.id, date: chosenDate, nights: easyState.nights,
+            customer: guest || 'Direct Guest', collectedBy: easyState.who, amount: amt,
+            mode: easyState.mode, status: 'Received', notes: note || '3-Tap Entry'
+          });
+        } else {
+          state.expenses.push({
+            id: 'ex-' + Date.now(), propId: prop.id, date: chosenDate, category: easyState.cat,
+            type: easyState.type, desc: note || easyState.cat, amount: amt, paidBy: easyState.who
+          });
+        }
+
+        saveState();
+        ui.propFilter = prop.id;
+        ui.monthFilter = chosenDate.slice(0, 7);
+        document.getElementById('easyAmount').value = '';
+        document.getElementById('easyNote').value = '';
+        document.getElementById('easyGuestName').value = '';
+        renderAll();
+
+        var sett = computeSettlement(
+          state.inAppBookings.filter(matchesFilters),
+          state.offAppBookings.filter(matchesFilters),
+          state.expenses.filter(matchesFilters)
+        );
+        var settMsg = sett.transfers.length > 0
+          ? 'Settlement: ' + sett.transfers.map(function (t) { return t.from + ' transfers ' + fmtINR(t.amount) + ' to ' + t.to; }).join(' · ')
+          : 'Settlement: Balanced.';
+
+        var conf = document.getElementById('easyConfirm');
+        conf.textContent = 'Saved ' + fmtINR(amt) + ' (' + easyState.cat + ') on ' + chosenDate + ' for ' + easyState.who + '. ' + settMsg;
+        conf.classList.add('show');
+        showToast('Entry saved & partner split updated!');
+      });
+
+      // Bulk Paste (WhatsApp lines OR Tab-separated Google Sheet rows)
+      document.getElementById('btnSampleWa').addEventListener('click', function () {
+        document.getElementById('waPasteBox').value = [
+          '1500 drycleaning Sehaj',
+          '5000 Neha salary Silky',
+          'Offapp Rohan 8000 UPI Silky 2n'
+        ].join('\n');
+      });
+
+      document.getElementById('btnParseWa').addEventListener('click', function () {
+        var raw = document.getElementById('waPasteBox').value.trim();
+        if (!raw) { showToast('Paste at least one line first.'); return; }
+        var prop = getActivePropForEasy();
+        var partnerNames = getAllUsersForProp(prop);
+        var chosenDate = document.getElementById('easyDate').value || new Date().toISOString().slice(0, 10);
+        var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        var existingCodes = {};
+        state.inAppBookings.forEach(function (b) { if (b.code) existingCodes[b.code] = true; });
+        var count = 0;
+
+        lines.forEach(function (line, idx) {
+          // Tab-separated Google Sheet row from Gmail sync script
+          if (line.indexOf('\t') !== -1) {
+            var cols = line.split('\t');
+            if (cols.length >= 5 && cols[0].toLowerCase() !== 'date') {
+              var dStr = /^\d{4}-\d{2}-\d{2}$/.test(cols[0].trim()) ? cols[0].trim() : chosenDate;
+              var unitTxt = (cols[1] || '').trim().toLowerCase();
+              var mProp = prop;
+              state.properties.forEach(function (p) {
+                if (unitTxt && unitTxt.indexOf(p.name.toLowerCase().split('—')[0].trim()) !== -1) mProp = p;
+              });
+              var code = (cols[3] || '').trim();
+              if (code && existingCodes[code]) return;
+              var gross = parseFloat(String(cols[5] || '0').replace(/[^0-9.]/g, '')) || 0;
+              var tds = parseFloat(String(cols[7] || '0').replace(/[^0-9.]/g, '')) || Math.round(gross * 0.001 * 100) / 100;
+              var net = parseFloat(String(cols[8] || '0').replace(/[^0-9.]/g, '')) || Math.max(0, gross - tds);
+              if (net > 0) {
+                state.inAppBookings.push({
+                  id: 'ia-sh-' + Date.now() + '-' + idx, propId: mProp.id, date: dStr,
+                  nights: parseInt(cols[4], 10) || 1, guest: (cols[2] || 'Airbnb Guest').trim(),
+                  code: code, gross: gross, fee: 0, tds: tds, net: net, creditedTo: (cols[9] || mProp.defaultBank).trim()
+                });
+                if (code) existingCodes[code] = true;
+                count++;
+              }
+            }
+            return;
+          }
+
+          var lower = line.toLowerCase();
+          var amtMatch = line.match(/\b(\d[\d,]{1,})\b/);
+          if (!amtMatch) return;
+          var amt = parseInt(amtMatch[1].replace(/,/g, ''), 10) || 0;
+          if (amt <= 0) return;
+
+          var who = easyState.who;
+          partnerNames.forEach(function (pn) { if (lower.indexOf(pn.toLowerCase()) !== -1) who = pn; });
+
+          if (lower.indexOf('offapp') !== -1 || lower.indexOf('direct') !== -1) {
+            var mode = lower.indexOf('cash') !== -1 ? 'Cash' : 'UPI';
+            var nMatch = line.match(/(\d+)\s*n(?:ight|ights)?\b/i);
+            var nights = nMatch ? parseInt(nMatch[1], 10) : 1;
+            var guest = line.replace(/offapp|direct|upi|cash/gi, '').replace(new RegExp(who, 'gi'), '').replace(/\b\d[\d,]*\s*n(?:ight|ights)?\b/gi, '').replace(/\b\d[\d,]*\b/g, '').replace(/\s+/g, ' ').trim() || 'Direct Guest';
+            state.offAppBookings.push({
+              id: 'oa-wa-' + Date.now() + '-' + idx, propId: prop.id, date: chosenDate, nights: nights,
+              customer: guest, collectedBy: who, amount: amt, mode: mode, status: 'Received', notes: 'Bulk paste'
+            });
+            count++;
+          } else {
+            var cat = 'Guest Supplies', type = 'OpEx';
+            if (/dryclean|laundry|wash/i.test(line)) cat = 'Laundry & Turnover';
+            else if (/salary|maid|neha|clean|luggage/i.test(line)) cat = 'Staff & Housekeeping';
+            else if (/bill|gas|internet|wifi|livpure|electric|water/i.test(line)) cat = 'Utilities & Subscriptions';
+            else if (/plumb|carpent|repair|ac|handle|cord/i.test(line)) cat = 'Repairs & Maintenance';
+            else if (/quilt|fridge|bedsheet|shelf|cushion|heater/i.test(line)) { cat = 'CapEx (Assets)'; type = 'CapEx'; }
+            var desc = line.replace(new RegExp(who, 'gi'), '').replace(/\b\d[\d,]*\b/g, '').replace(/\s+/g, ' ').trim() || cat;
+            state.expenses.push({
+              id: 'ex-wa-' + Date.now() + '-' + idx, propId: prop.id, date: chosenDate, category: cat,
+              type: type, desc: desc, amount: amt, paidBy: who
+            });
+            count++;
+          }
+        });
+
+        if (count > 0) {
+          saveState();
+          ui.propFilter = prop.id;
+          ui.monthFilter = chosenDate.slice(0, 7);
+          document.getElementById('waPasteBox').value = '';
+          renderAll();
+          showToast('Added ' + count + ' entries!');
+        } else {
+          showToast('Could not parse entries from pasted text.');
+        }
+      });
+
+      // CSV Import
+      document.getElementById('btnTriggerCsv').addEventListener('click', function () {
+        document.getElementById('airbnbCsvInput').click();
+      });
+      document.getElementById('airbnbCsvInput').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) { importAirbnbCsvText(ev.target.result); };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Ledger Filter Pills
+      document.getElementById('ledgerFilterPills').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-ltype]');
+        if (!btn) return;
+        ui.ledgerType = btn.getAttribute('data-ltype');
+        document.querySelectorAll('#ledgerFilterPills .filter-pill').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderAll();
+      });
+
+      // Delete Entry Delegation
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-del-inapp], [data-del-offapp], [data-del-exp]');
+        if (!btn) return;
+        if (btn.hasAttribute('data-del-inapp')) {
+          var id1 = btn.getAttribute('data-del-inapp');
+          state.inAppBookings = state.inAppBookings.filter(function (x) { return x.id !== id1; });
+        } else if (btn.hasAttribute('data-del-offapp')) {
+          var id2 = btn.getAttribute('data-del-offapp');
+          state.offAppBookings = state.offAppBookings.filter(function (x) { return x.id !== id2; });
+        } else if (btn.hasAttribute('data-del-exp')) {
+          var id3 = btn.getAttribute('data-del-exp');
+          state.expenses = state.expenses.filter(function (x) { return x.id !== id3; });
+        }
+        saveState();
+        renderAll();
+        showToast('Entry removed.');
+      });
+
+      // Add Property
+      document.getElementById('formProperty').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('propName').value.trim();
+        var location = document.getElementById('propLoc').value.trim();
+        var url = document.getElementById('propUrl').value.trim();
+        var p1Name = document.getElementById('propP1Name').value.trim();
+        var p1Pct = Number(document.getElementById('propP1Pct').value) || 0;
+        var p2Name = document.getElementById('propP2Name').value.trim();
+        var p2Pct = Number(document.getElementById('propP2Pct').value) || 0;
+        var p3Name = document.getElementById('propP3Name').value.trim();
+        var p3Pct = Number(document.getElementById('propP3Pct').value) || 0;
+        var partners = [{ name: p1Name, pct: p1Pct }];
+        if (p2Name && p2Pct > 0) partners.push({ name: p2Name, pct: p2Pct });
+        if (p3Name && p3Pct > 0) partners.push({ name: p3Name, pct: p3Pct });
+        var sumPct = partners.reduce(function (acc, p) { return acc + p.pct; }, 0);
+        if (Math.round(sumPct) !== 100) {
+          showToast('Partner splits must add up to 100% (currently ' + sumPct + '%).');
+          return;
+        }
+        var bankChoice = document.getElementById('propDefaultBank').value;
+        var defBank = bankChoice === 'p2' && p2Name ? p2Name : (bankChoice === 'p3' && p3Name ? p3Name : p1Name);
+        state.properties.push({
+          id: 'unit-' + Date.now(), name: name, location: location, url: url,
+          partners: partners, defaultBank: defBank
+        });
+        saveState();
+        e.target.reset();
+        document.getElementById('propP1Name').value = 'Silky';
+        document.getElementById('propP1Pct').value = 50;
+        document.getElementById('propP2Name').value = 'Sehaj';
+        document.getElementById('propP2Pct').value = 25;
+        document.getElementById('propP3Name').value = 'Sirjan';
+        document.getElementById('propP3Pct').value = 25;
+        renderAll();
+        showToast('Added property: ' + name);
+      });
+
+      // Copy WhatsApp Summary
+      document.getElementById('btnCopySettlement').addEventListener('click', function () {
+        var inApps = state.inAppBookings.filter(matchesFilters);
+        var offApps = state.offAppBookings.filter(matchesFilters);
+        var exps = state.expenses.filter(matchesFilters);
+        var sett = computeSettlement(inApps, offApps, exps);
+        var propLabel = ui.propFilter === 'ALL' ? 'All Properties' : getPropertyById(ui.propFilter).name;
+        var inRev = inApps.reduce(function (s, b) { return s + b.net; }, 0);
+        var offRev = offApps.reduce(function (s, b) { return s + (b.status === 'Pending' ? 0 : b.amount); }, 0);
+        var totalExp = exps.reduce(function (s, e) { return s + e.amount; }, 0);
+
+        var lines = [
+          '*Sukoon Settlement — ' + propLabel + ' (' + fmtMonthLabel(ui.monthFilter) + ')*',
+          'Airbnb In-App: ' + fmtINR(inRev) + ' | Off-App: ' + fmtINR(offRev),
+          'Expenses: ' + fmtINR(totalExp) + ' | Net Profit: ' + fmtINR(inRev + offRev - totalExp),
+          ''
+        ];
+        sett.partners.forEach(function (p) {
+          lines.push(p.name + ': Earned ' + fmtINR(p.earnedShare) + ' | Cash Held ' + fmtINR(p.cashHeld));
+        });
+        lines.push('');
+        if (sett.transfers.length === 0) lines.push('Settlement: Balanced (₹0 transfer)');
+        else sett.transfers.forEach(function (t) { lines.push('Transfer: ' + t.from + ' -> ' + t.to + ' ' + fmtINR(t.amount)); });
+
+        var text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast('WhatsApp summary copied!'); }).catch(function () { fallbackCopy(text); });
+        } else fallbackCopy(text);
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('Copied to clipboard!'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Sync Modal
+      var syncModal = document.getElementById('syncModal');
+      document.getElementById('btnOpenSync').addEventListener('click', function () { syncModal.classList.add('open'); });
+      document.getElementById('btnCloseSync').addEventListener('click', function () { syncModal.classList.remove('open'); });
+      syncModal.addEventListener('click', function (e) { if (e.target === syncModal) syncModal.classList.remove('open'); });
+
+      document.getElementById('btnExportJson').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'sukoon-ledger-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Team backup JSON downloaded.');
+      });
+
+      document.getElementById('btnTriggerJson').addEventListener('click', function () { document.getElementById('importJsonInput').click(); });
+      document.getElementById('importJsonInput').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.properties)) throw new Error('Invalid');
+            state = parsed; saveState(); ui.propFilter = 'shivalik-a259'; ui.monthFilter = 'ALL';
+            renderAll(); syncModal.classList.remove('open'); showToast('Team backup restored.');
+          } catch (err) { showToast('Invalid JSON backup file.'); }
+        };
+        reader.readAsText(file); e.target.value = '';
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', function () {
+        var rows = [['Type', 'Date', 'Property', 'Person/Guest', 'Partner', 'Category/Mode', 'Amount (INR)']];
+        state.inAppBookings.forEach(function (b) { rows.push(['In-App Airbnb', b.date, getPropertyById(b.propId).name, b.guest, b.creditedTo, b.code || 'Airbnb', b.net]); });
+        state.offAppBookings.forEach(function (b) { rows.push(['Off-App Direct', b.date, getPropertyById(b.propId).name, b.customer, b.collectedBy, b.mode, b.amount]); });
+        state.expenses.forEach(function (e) { rows.push(['Expense', e.date, getPropertyById(e.propId).name, e.desc, e.paidBy, e.category, -e.amount]); });
+        var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+        var blob = new Blob([csv], { type: 'text/csv' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'sukoon-ledger-export-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Full ledger CSV exported.');
+      });
+
+      document.getElementById('btnResetData').addEventListener('click', function () {
+        state = getDefaultState(); saveState(); ui.propFilter = 'shivalik-a259'; ui.monthFilter = '2026-12';
+        renderAll(); syncModal.classList.remove('open'); showToast('Cleared all data — starting fresh from Dec 2026.');
+      });
+
+      // Default date in 3-Tap Mode
+      document.getElementById('easyDate').value = new Date().toISOString().slice(0, 10);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
